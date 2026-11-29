@@ -32,7 +32,7 @@
 }
 html,body{height:100%}
 /* Printed staff guide: while body has "pg", paper shows only #print-root */
-#print-root{display:none}.own-rules{white-space:pre-wrap;color:inherit}
+#print-root{display:none}#print-root table.pt{width:100%;border-collapse:collapse;margin:8px 0}#print-root .pt th,#print-root .pt td{border:1px solid #000;padding:4px 6px;text-align:left}#print-root .sig{display:flex;gap:10mm;margin-top:18mm}#print-root .sig span{flex:1;border-top:1px solid #000;padding-top:3px}.own-rules{white-space:pre-wrap;color:inherit}
 @media print{html,body.pg{height:auto!important;overflow:visible!important;background:#fff!important}body.pg>*:not(#print-root){display:none!important}body.pg #print-root{display:block;color:#000;font:12px/1.4 Arial,sans-serif}
 #print-root h1{font-size:18px;margin:0 0 8px}#print-root h2{font-size:13px;margin:0 0 2px}#print-root ol{margin:0 0 10px;padding-left:18px}#print-root section{break-inside:avoid}#print-root .pg-cols{columns:2;column-gap:10mm}#print-root .note{border:1px solid #000;background:none;color:#000;margin:0 0 10px}}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.45;-webkit-font-smoothing:antialiased}
