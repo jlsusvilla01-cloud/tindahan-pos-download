@@ -578,3 +578,16 @@ img{max-width:100%}
 .side-foot .linkbtn{color:var(--side-ink);text-align:left;font-weight:600}
 .role{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--side-muted)}
 .top .store{min-width:0} .top .store b,.top .store span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} @media (max-width:1200px){.clock,#sync .ptxt{display:none}} @media (max-width:560px){.zoomctl{display:none}} /* phones pinch-zoom; counter screens stay wider than this even at 150% */
+/* display options (1.0.98) */
+.dg-top .zoomctl{margin-left:auto}
+body.big-total #c-total{font-size:44px}
+body.big-touch .tiles{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+body.big-touch .tile{min-height:124px;padding:16px}
+body.big-touch .tile .t-name{font-size:16px}
+body.big-touch .tile .t-foot b{font-size:18px}
+body.big-touch .step button{width:46px;height:44px;font-size:22px}
+body.big-touch .step span,body.big-touch .step .q{min-width:54px;font-size:17px}
+body.big-touch .x{padding:10px}
+body.big-touch #btn-checkout{min-height:62px;font-size:20px}
+body.big-touch .btn{min-height:42px}
+body.hc{--muted:var(--ink);--line:color-mix(in srgb,var(--ink) 45%,transparent);font-weight:500}
