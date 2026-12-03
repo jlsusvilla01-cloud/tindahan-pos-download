@@ -125,6 +125,7 @@ body.viewonly .bottomnav{grid-template-columns:repeat(8,1fr)}
 .crew-photo{display:grid;justify-items:center;gap:10px}
 .crew-photo video{width:220px;height:165px;border-radius:12px;object-fit:cover;background:#000}
 .clock{color:var(--muted);font-size:13px;text-align:right;line-height:1.25}
+.zoomctl{display:flex;flex:none;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface-2)}.zoomctl button{cursor:pointer;border:0;background:none;padding:5px 11px;font-weight:800;font-size:13px;line-height:1.2;color:var(--ink)}.zoomctl button+button{border-left:1px solid var(--line);font-size:16px}.zoomctl button:hover{background:var(--brand-soft)}.zoomctl button:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
 .view{flex:1;overflow:auto;padding-block:22px 40px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
 .view.fill{overflow:hidden;padding-block:0;display:flex}
 .banner{margin:0 0 16px;padding:10px 14px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-weight:600;font-size:13.5px}
@@ -576,3 +577,4 @@ img{max-width:100%}
 .side-upd .side-btn:hover:not(:disabled){background:rgba(255,255,255,.16)}
 .side-foot .linkbtn{color:var(--side-ink);text-align:left;font-weight:600}
 .role{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--side-muted)}
+.top .store{min-width:0} .top .store b,.top .store span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} @media (max-width:1200px){.clock,#sync .ptxt{display:none}} @media (max-width:560px){.zoomctl{display:none}} /* phones pinch-zoom; counter screens stay wider than this even at 150% */
