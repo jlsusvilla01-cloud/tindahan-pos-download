@@ -591,3 +591,5 @@ body.big-touch .x{padding:10px}
 body.big-touch #btn-checkout{min-height:62px;font-size:20px}
 body.big-touch .btn{min-height:42px}
 body.hc{--muted:var(--ink);--line:color-mix(in srgb,var(--ink) 45%,transparent);font-weight:500}
+.tile.bad-price{border-color:var(--bad);background:var(--bad-soft)}
+.pill.bc-pill{background:var(--bad);color:#fff;border-color:var(--bad);cursor:pointer;font-weight:700}body.shooting .bc-pill{visibility:hidden}
