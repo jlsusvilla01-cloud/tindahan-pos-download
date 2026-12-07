@@ -287,6 +287,8 @@ svg.chart text{fill:var(--muted);font-size:11px;font-family:var(--f-body)}
 .tiles{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-content:start;padding-bottom:24px}
 .tile{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:96px;text-align:left;padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:transform .08s, border-color .12s}
 .tile:hover{border-color:var(--brand)}
+.t-img{width:100%;height:56px;object-fit:cover;border-radius:8px;display:block;flex:none}
+.tile .t-img+.t-name{flex-shrink:0}
 .tile:active{transform:scale(.97)}
 .tile .t-name{font-weight:600;line-height:1.25;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .tile .t-foot{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
