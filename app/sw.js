@@ -2,12 +2,21 @@
 // a service worker). Tapping an alert opens the phone page. It caches nothing.
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
+// A day off or a shift swap waiting for the owner (tag off.<store>.<id> or swap.<store>.<id>) gets Approve and Decline buttons.
+const ASK = /^(off|swap)\.[A-Za-z0-9_-]+\.[A-Za-z0-9]+$/;
 // Push alerts from the store computers (through the website's /api/push), even with the browser closed.
 self.addEventListener("push", e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) {}
-  e.waitUntil(self.registration.showNotification(d.title || "Tindahan POS", {body: d.body || "", tag: d.tag || undefined, icon: "icon.png"}));
+  const tag = d.tag || "";
+  e.waitUntil(self.registration.showNotification(d.title || "Tindahan POS", {body: d.body || "", tag: tag || undefined, icon: "icon.png", data: {tag},
+    ...(ASK.test(tag) ? {actions: [{action: "ok", title: "Approve"}, {action: "no", title: "Decline"}]} : {})}));
 });
+// A button opens the phone page with ?decide=<tag>.<ok|no>; the owner confirms there with one more tap.
 self.addEventListener("notificationclick", e => {
   e.notification.close();
-  e.waitUntil(self.clients.matchAll({type: "window"}).then(list => list.length ? list[0].focus() : self.clients.openWindow("./")));
+  const tag = (e.notification.data || {}).tag || "", url = (e.action === "ok" || e.action === "no") && ASK.test(tag) ? "./?decide=" + encodeURIComponent(tag + "." + e.action) : null;
+  e.waitUntil(self.clients.matchAll({type: "window"}).then(list => {
+    if (!url) return list.length ? list[0].focus() : self.clients.openWindow("./");
+    return list.length ? list[0].navigate(url).then(c => (c || list[0]).focus()).catch(() => self.clients.openWindow(url)) : self.clients.openWindow(url);
+  }));
 });
