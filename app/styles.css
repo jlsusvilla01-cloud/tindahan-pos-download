@@ -595,3 +595,7 @@ body.big-touch .btn{min-height:42px}
 body.hc{--muted:var(--ink);--line:color-mix(in srgb,var(--ink) 45%,transparent);font-weight:500}
 .tile.bad-price{border-color:var(--bad);background:var(--bad-soft)}
 .pill.bc-pill{background:var(--bad);color:#fff;border-color:var(--bad);cursor:pointer;font-weight:700}body.shooting .bc-pill{visibility:hidden}
+
+/* iPad / iPhone Safari: no zoom when a box is tapped (needs 16px text), no grey flash on tap, no text resizing on rotate */
+@supports (-webkit-touch-callout: none) { input, select, textarea { font-size: max(16px, 1em) } }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% } * { -webkit-tap-highlight-color: transparent }
